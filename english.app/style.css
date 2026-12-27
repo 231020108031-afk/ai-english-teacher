@@ -1,0 +1,237 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #202b3c;
+}
+
+.topbar {
+  background: #243b80;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+.topbar h1 {
+  margin: 0 0 8px;
+}
+
+.topbar p {
+  margin: 0;
+}
+
+.layout {
+  display: flex;
+  min-height: 80vh;
+}
+
+.sidebar {
+  width: 230px;
+  background: #172554;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav {
+  background: transparent;
+  color: white;
+  border: 0;
+  padding: 13px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.nav:hover,
+.nav.active {
+  background: #3655a5;
+}
+
+.content {
+  flex: 1;
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.card,
+.lesson {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #17255412;
+}
+
+.card h3,
+.lesson h3 {
+  margin-top: 0;
+  color: #243b80;
+}
+
+button {
+  background: #3156bd;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #1d3c91;
+}
+
+.complete-btn {
+  margin-top: 8px;
+  background: #16834b;
+}
+
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.word {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #17255412;
+}
+
+.word strong {
+  color: #243b80;
+  font-size: 18px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.chat-box {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  height: 330px;
+  overflow-y: auto;
+  margin: 15px 0;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+  max-width: 85%;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.message.bot {
+  background: #e9efff;
+  margin-right: auto;
+}
+
+.message.user {
+  background: #d9f8e6;
+  margin-left: auto;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  margin: 6px 0;
+}
+
+.chat-form input {
+  flex: 1;
+}
+
+.result {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 12px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.progress-track {
+  height: 18px;
+  background: #dce3ef;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: #16834b;
+  transition: width 0.3s;
+}
+
+.reset-btn {
+  background: #b42318;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #e3eafa;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .chat-form {
+    flex-direction: column;
+  }
+}

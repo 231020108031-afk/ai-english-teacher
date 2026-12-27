@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI English Teacher</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎓 AI English Teacher</h1>
+    <p>Learn English step by step | शुरुआत से Advanced तक</p>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="nav active" data-page="dashboard">🏠 Dashboard</button>
+      <button class="nav" data-page="grammar">📚 Grammar</button>
+      <button class="nav" data-page="vocabulary">📖 Vocabulary</button>
+      <button class="nav" data-page="tenses">⏰ Tenses</button>
+      <button class="nav" data-page="quiz">📝 Quiz</button>
+      <button class="nav" data-page="tutor">🤖 AI Teacher</button>
+      <button class="nav" data-page="progress">📊 My Progress</button>
+    </aside>
+
+    <main class="content">
+      <section id="dashboard" class="page active">
+        <h2>Welcome to your English classroom!</h2>
+        <p>Learn English with simple explanations in English and Hindi.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>📚 Grammar</h3>
+            <p>Learn English grammar from basics.</p>
+            <button data-go="grammar">Start Learning</button>
+          </article>
+          <article class="card">
+            <h3>📖 Vocabulary</h3>
+            <p>Learn useful English words.</p>
+            <button data-go="vocabulary">Learn Words</button>
+          </article>
+          <article class="card">
+            <h3>🤖 AI Teacher</h3>
+            <p>Ask questions and practise English.</p>
+            <button data-go="tutor">Talk to AI</button>
+          </article>
+        </div>
+
+        <h3>Your learning activity</h3>
+        <p id="dashboardProgress">Lessons completed: 0</p>
+      </section>
+
+      <section id="grammar" class="page">
+        <h2>English Grammar</h2>
+        <div class="lesson">
+          <h3>1. Noun</h3>
+          <p><b>English:</b> A noun is the name of a person, place, animal or thing.</p>
+          <p><b>Hindi:</b> किसी व्यक्ति, स्थान, जानवर या वस्तु के नाम को Noun कहते हैं।</p>
+          <p><b>Examples:</b> Rahul, Delhi, Dog, Book.</p>
+        </div>
+        <div class="lesson">
+          <h3>2. Pronoun</h3>
+          <p><b>English:</b> A pronoun is used instead of a noun.</p>
+          <p><b>Hindi:</b> Noun की जगह इस्तेमाल होने वाले शब्द को Pronoun कहते हैं।</p>
+          <p><b>Examples:</b> He, She, It, They, We.</p>
+        </div>
+        <div class="lesson">
+          <h3>3. Verb</h3>
+          <p><b>English:</b> A verb tells us about an action or state.</p>
+          <p><b>Hindi:</b> काम या स्थिति बताने वाले शब्द को Verb कहते हैं।</p>
+          <p><b>Examples:</b> Eat, Run, Read, Write.</p>
+        </div>
+        <button class="complete-btn" data-complete="Grammar">Mark Grammar Complete</button>
+      </section>
+
+      <section id="vocabulary" class="page">
+        <h2>Daily English Vocabulary</h2>
+        <div id="wordList" class="word-grid"></div>
+        <button class="complete-btn" data-complete="Vocabulary">Mark Vocabulary Complete</button>
+      </section>
+
+      <section id="tenses" class="page">
+        <h2>English Tenses</h2>
+        <div class="lesson">
+          <h3>Present Simple Tense</h3>
+          <p><b>Use:</b> Daily habits and facts.</p>
+          <p><b>Hindi:</b> रोज़ होने वाले काम या आदतों के लिए।</p>
+          <p><b>Formula:</b> Subject + V1 (s/es) + Object.</p>
+          <p><b>Example:</b> I play cricket.</p>
+          <p><b>Hindi meaning:</b> मैं क्रिकेट खेलता/खेलती हूँ।</p>
+        </div>
+        <div class="lesson">
+          <h3>Present Continuous Tense</h3>
+          <p><b>Use:</b> An action happening now.</p>
+          <p><b>Hindi:</b> जो काम अभी हो रहा है।</p>
+          <p><b>Formula:</b> Subject + is/am/are + Verb-ing + Object.</p>
+          <p><b>Example:</b> She is reading a book.</p>
+          <p><b>Hindi meaning:</b> वह किताब पढ़ रही है।</p>
+        </div>
+        <div class="lesson">
+          <h3>Past Simple Tense</h3>
+          <p><b>Use:</b> A completed action in the past.</p>
+          <p><b>Hindi:</b> बीते समय में पूरा हुआ काम।</p>
+          <p><b>Formula:</b> Subject + V2 + Object.</p>
+          <p><b>Example:</b> I watched a movie.</p>
+          <p><b>Hindi meaning:</b> मैंने एक फिल्म देखी।</p>
+        </div>
+        <button class="complete-btn" data-complete="Tenses">Mark Tenses Complete</button>
+      </section>
+
+      <section id="quiz" class="page">
+        <h2>English Quiz</h2>
+        <p id="quizQuestion"></p>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizFeedback" aria-live="polite"></p>
+        <p id="quizScore">Score: 0</p>
+        <button id="nextQuestion">Next Question</button>
+      </section>
+
+      <section id="tutor" class="page">
+        <h2>🤖 Your AI English Teacher</h2>
+        <p>Ask in English or Hindi. The AI teacher can explain in simple words.</p>
+
+        <div id="chatBox" class="chat-box" aria-live="polite">
+          <div class="message bot">
+            Hello! I am your AI English Teacher. Ask me anything about English.
+            <br>नमस्ते! आप मुझसे अंग्रेज़ी के बारे में कुछ भी पूछ सकते हैं।
+          </div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <input id="userMessage" type="text" placeholder="Ask your English question..." required>
+          <button type="submit">Send</button>
+        </form>
+
+        <h3>Grammar Correction</h3>
+        <form id="correctionForm">
+          <input id="correctionText" type="text" placeholder="Write an English sentence..." required>
+          <button type="submit">Correct My English</button>
+        </form>
+        <div id="correctionResult" class="result" aria-live="polite"></div>
+      </section>
+
+      <section id="progress" class="page">
+        <h2>My Learning Progress</h2>
+        <p id="progressCount">Lessons completed: 0</p>
+        <div class="progress-track">
+          <div id="progressBar"></div>
+        </div>
+        <p id="progressPercent">0% completed</p>
+        <button id="resetProgress" class="reset-btn">Reset Progress</button>
+      </section>
+    </main>
+  </div>
+
+  <footer>AI English Teacher | Learn a little every day.</footer>
+</body>
+</html>
